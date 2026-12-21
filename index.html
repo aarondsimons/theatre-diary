@@ -1050,7 +1050,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   /* Narrow mobile: minimal rep-row (≤620px) */
   @media (max-width: 620px) {
     .rep-row {
-      grid-template-columns: 44px 48px 1fr 64px;
+      grid-template-columns: 44px 48px 1fr 46px;
       column-gap: 18px;
       row-gap: 4px;
       align-items: center;
@@ -1062,7 +1062,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
       gap: 2px;
     }
     .rep-reaction .verdict { flex-direction: column; gap: 2px; }
-    .rep-reaction .verdict-label { font-size: 11px; }
+    .rep-reaction .verdict-label { font-size: 11px; line-height: 1.15; text-align: center; white-space: normal; }
     .rep-title { font-size: 14px; }
     .date-full { display: none; }
     .date-mini { display: inline; }
