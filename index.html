@@ -59,6 +59,8 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
     --rule: #e6e9f0;
     --rule-2: #eef0f5;
     --accent: #007FFF;
+    --thumb-up: #2e7d32;
+    --thumb-down: #c62828;
     --accent-soft: #e0f0ff;
     --chart-accent: #3690FF;
     /* Chart palette (pie slices, locale bars). Overridden in dark mode below so
@@ -168,11 +170,11 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   }
   .sec-hd .rule { flex: 1; height: 1px; background: var(--rule); margin-bottom: 4px; }
   .sec-hd .sec-hd-toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-3); cursor: pointer; white-space: nowrap; user-select: none; }
-  .hide-ratings .vbar-chip,
-  .hide-ratings .funnel-meta,
-  .hide-ratings .chart-rating { display: none !important; }
-  .hide-ratings .pie-legend { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; justify-content: center; }
-  .hide-ratings .pie-legend-row { width: auto; }
+  .hide-reactions .vbar-chip,
+  .hide-reactions .funnel-meta,
+  .hide-reactions .chart-reaction { display: none !important; }
+  .hide-reactions .pie-legend { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; justify-content: center; }
+  .hide-reactions .pie-legend-row { width: auto; }
 
   /* Stats */
   /* On this day */
@@ -382,36 +384,21 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
     color: var(--ink-3); margin-top: 2px;
   }
   .rep-venue { font-size: 13px; color: var(--ink-2); }
-  .rep-rating {
+  .rep-reaction {
     font-size: 13px; letter-spacing: 0;
     color: var(--accent); white-space: nowrap;
     display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
   }
-  .star-row { display: flex; gap: 1px; }
-  .star-row .s-full { color: var(--accent); }
-  .star-row .s-half { position: relative; display: inline-block; }
-  .star-row .s-half::before { content: "★"; color: var(--ink-4); }
-  .star-row .s-half::after { content: "★"; color: var(--accent); position: absolute; left: 0; top: 0; width: 50%; overflow: hidden; }
-  .star-row .s-empty { color: var(--ink-4); }
-  .grade-pill {
-    font-size: 10px; font-weight: 700;
-    background: var(--accent); color: #fff;
-    padding: 1px 5px; border-radius: 3px;
-    letter-spacing: 0.02em; direction: ltr;
-  }
-  .grade-pill[data-grade="A+"] { background:#1b5e20; color:#e8f5e9; }
-  .grade-pill[data-grade="A"]  { background:#2e7d32; color:#f1f8e9; }
-  .grade-pill[data-grade="A-"] { background:#388e3c; color:#f1f8e9; }
-  .grade-pill[data-grade="B+"] { background:#558b2f; color:#f9fbe7; }
-  .grade-pill[data-grade="B"]  { background:#689f38; color:#f9fbe7; }
-  .grade-pill[data-grade="B-"] { background:#7cb342; color:#f9fbe7; }
-  .grade-pill[data-grade="C+"] { background:#f9a825; color:#2d1a00; }
-  .grade-pill[data-grade="C"]  { background:#f57f17; color:#fff3e0; }
-  .grade-pill[data-grade="C-"] { background:#ef6c00; color:#fff3e0; }
-  .grade-pill[data-grade="D+"] { background:#e64a19; color:#fff8f6; }
-  .grade-pill[data-grade="D"]  { background:#d84315; color:#fff8f6; }
-  .grade-pill[data-grade="D-"] { background:#bf360c; color:#fff3ee; }
-  .grade-pill[data-grade="F"]  { background:#b71c1c; color:#fff0f0; }
+  .thumb { width: 1.25em; height: 1.25em; flex-shrink: 0; fill: var(--thumb-up); }
+  .thumb.down { fill: var(--thumb-down); transform: rotate(180deg); }
+  .thumb-double { display: inline-flex; flex-shrink: 0; }
+  .thumb-double .thumb:first-child { opacity: 0.5; }
+  .thumb-double .thumb + .thumb { margin-left: -0.6em; }
+  .verdict { display: inline-flex; align-items: center; gap: 0.4em; direction: ltr; color: var(--thumb-up); white-space: nowrap; }
+  .verdict.down { color: var(--thumb-down); }
+  .verdict-label { font-size: 12px; font-weight: 600; letter-spacing: 0; }
+  .rep-grid-reaction .verdict-label { font-size: 11px; }
+  .pb-reaction .verdict-label { font-size: 16px; }
   .rep-tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
   .rep-arrow { color: var(--ink-4); font-size: 14px; text-align: right; transition: transform 0.15s, color 0.15s; }
   .rep-row:hover .rep-arrow { color: var(--accent); transform: translateX(2px); }
@@ -480,7 +467,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .rep-grid-info { padding: 8px 10px 10px; }
   .rep-grid-title { font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--ink); }
   .rep-grid-sub { font-size: 11px; color: var(--ink-3); margin-top: 3px; }
-  .rep-grid-rating { margin-top: 5px; font-size: 11px; color: var(--accent); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .rep-grid-reaction { margin-top: 5px; font-size: 11px; color: var(--accent); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 
   .rep-row.hebrew .rep-title,
   .rep-row.hebrew .rep-venue { direction: rtl; unicode-bidi: embed; font-family: var(--ff-heb); }
@@ -607,9 +594,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
     font-family: var(--ff-sans); text-align: center;
   }
   .hist-labels { display: flex; gap: 3px; font-size: 10px; color: var(--ink-3); }
-  .hist-labels span { flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  .hist-labels span .pills { display: flex; gap: 2px; justify-content: center; flex-wrap: nowrap; }
-  .hist-labels .grade-pill { font-size: 8px; padding: 1px 4px; }
+  .hist-verdict { flex: 1; text-align: center; font-size: 11px; }
 
   /* Modal */
   .scrim {
@@ -682,9 +667,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .pb-by { font-family: var(--ff-serif); font-style: italic; color: var(--accent); text-align: center; margin: 0 0 16px; font-size: 16px; }
   .pb-seen { text-align: center; margin: 0 0 6px; color: var(--ink-2); font-size: 13px; display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; }
   .pb-seen-sep { color: var(--ink-3); }
-  .pb-rating { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 24px; color: var(--accent); letter-spacing: 0.08em; margin: 0 0 10px; }
-  .pb-rating .grade-pill { font-size: 14px; padding: 3px 10px; }
-  .pb-rating .empty { color: var(--ink-4); }
+  .pb-reaction { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 24px; color: var(--accent); letter-spacing: 0.08em; margin: 0 0 10px; }
   .pb-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 20px; }
   .pb-rule { height: 1px; background: var(--rule); margin: 20px 0; }
   .pb-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin: 20px 0; }
@@ -711,7 +694,6 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
       -webkit-hyphenate-limit-after: 12;
     }
   }
-  .grade-sep { color: var(--ink-4); font-size: 12px; margin: 0 1px; }
   .playbill.hebrew .pb-title, .playbill.hebrew .pb-by { direction: rtl; unicode-bidi: embed; font-family: var(--ff-heb-serif); font-weight: 700; }
   .playbill.hebrew .pb-title { font-weight: 800; }
   .rep-grid-card.hebrew .rep-grid-info { direction: rtl; }
@@ -792,7 +774,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .sm-tt-card-info { flex: 1; min-width: 0; }
   .sm-tt-title { font-weight: 600; font-family: var(--ff-serif); font-size: 14px; line-height: 1.3; }
   .sm-tt-sub { color: var(--ink-3); font-size: 11px; margin-top: 3px; }
-  .sm-tt-rating { color: var(--accent); font-size: 11px; margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+  .sm-tt-reaction { color: var(--accent); font-size: 11px; margin-top: 3px; display: flex; align-items: center; gap: 4px; }
   .sm-tt-sep { border-top: 1px solid var(--rule); margin: 8px 0; }
 
 
@@ -970,6 +952,8 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
       --rule:        #2a2a2a;
       --rule-2:      #222222;
       --accent:       #3690FF;
+      --thumb-up:     #66bb6a;
+      --thumb-down:   #ef5350;
       --accent-soft:  #0a2540;
       --chart-accent: #2563eb;
       --chart-blue-0: #2563eb;
@@ -1061,12 +1045,13 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
       align-items: center;
     }
     .rep-venue, .rep-tags, .rep-arrow { display: none; }
-    .rep-rating {
+    .rep-reaction {
       flex-direction: column;
       align-items: flex-end;
       gap: 2px;
     }
-    .rep-rating .grade-sep { display: none; }
+    .rep-reaction .verdict { flex-direction: column; align-items: flex-end; gap: 2px; }
+    .rep-reaction .verdict-label { font-size: 11px; }
     .rep-title { font-size: 14px; }
     .date-full { display: none; }
     .date-mini { display: inline; }
@@ -1197,14 +1182,10 @@ function parseDate(s) {
   return null;
 }
 
-function parseRating(s) {
-  if (!s) return null; s = s.trim();
-  const letter = { "A+":5,"A":4.7,"A-":4.3,"B+":4,"B":3.7,"B-":3.3,"C+":3,"C":2.7,"C-":2.3,"D+":2,"D":1.7,"D-":1.3,"F":1 };
-  if (letter[s.toUpperCase()] !== undefined) return letter[s.toUpperCase()];
-  const stars = (s.match(/[★⭐*]/g) || []).length; if (stars) return stars;
-  const frac = s.match(/^([\d.]+)\s*\/\s*(\d+)/); if (frac) return (parseFloat(frac[1]) / parseFloat(frac[2])) * 5;
-  const n = parseFloat(s); if (!isNaN(n)) { if (n <= 5) return n; if (n <= 10) return n / 2; if (n <= 100) return n / 20; }
-  return null;
+// Matches the sheet's "reaction" column to a REACTIONS entry (null if blank or unrecognized)
+function parseReaction(s) {
+  const norm = t => (t || "").trim().toLowerCase().replace(/’/g, "'");
+  return REACTIONS.find(r => norm(r.label) === norm(s)) || null;
 }
 
 function resolveCover(url) {
@@ -1256,8 +1237,7 @@ function buildEntries(rows) {
     title: findCol(headers,["show"]),
     venue: findCol(headers,["theater"]),
     city: findCol(headers,["location"]),   // spreadsheet header is "location"; "city" avoids clashing with the location tag category
-    rating: findCol(headers,["rating"]),
-    grade: findCol(headers,["grade"]),
+    reaction: findCol(headers,["reaction"]),
     type: findCol(headers,["type"]),           // no matching column in current sheet
     playwright: findCol(headers,["book by"]),
     lyricist: findCol(headers,["lyrics by"]),
@@ -1293,8 +1273,7 @@ function buildEntries(rows) {
     const e = {
       date: parseDate(g("date")), dateRaw: g("date"),
       title: g("title"), venue: g("venue"), city: g("city"),
-      rating: parseRating(g("rating")), ratingRaw: g("rating"),
-      grade: g("grade"),
+      reaction: parseReaction(g("reaction")),
       type: g("type"), playwright: g("playwright"), lyricist: g("lyricist"),
       director: g("director"), composer: g("composer"), translator: g("translator"),
       review: g("review"), notes: g("notes"), cast: g("cast"), company: g("company"),
@@ -1396,31 +1375,22 @@ const fmtDateMiniApprox = d => {
   if (p === 'month') return `${d.getMonth()+1}/${d.getFullYear()}`;
   return fmtDateMini(d);
 };
-function stars(r) {
+const thumbIcon = up => `<svg class="thumb ${up ? 'up' : 'down'}" viewBox="0 0 24 24" role="img" aria-label="Thumbs ${up ? 'up' : 'down'}"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>`;
+// Low to high, so the index doubles as the bar order in the reaction distribution
+const REACTIONS = [
+  { label: 'Hated it',       up: false, double: true },
+  { label: 'Didn’t like it', up: false, double: false },
+  { label: 'Liked it',       up: true,  double: false },
+  { label: 'Loved it',       up: true,  double: true },
+];
+const verdictIcon = v => v.double ? `<span class="thumb-double">${thumbIcon(v.up)}${thumbIcon(v.up)}</span>` : thumbIcon(v.up);
+const thumb = r => {
   if (r == null) return '';
-  const rounded = Math.round(r * 2) / 2;
-  const full = Math.floor(rounded);
-  const half = rounded - full >= 0.5;
-  return `<span class="star-row">${'★'.repeat(full)}${half ? '½' : ''}</span>`;
-}
+  return `<span class="verdict ${r.up ? 'up' : 'down'}">${verdictIcon(r)}<span class="verdict-label">${r.label}</span></span>`;
+};
+// Percentage of reactions that are thumbs up (null if there are none)
+const pctUp = reactions => reactions.length ? Math.round(reactions.filter(r => r.up).length / reactions.length * 100) : null;
 
-function avgLetterGrade(avg) {
-  if (avg == null) return '';
-  const score = avg * 10 + 50;
-  if (score >= 97) return 'A+';
-  if (score >= 93) return 'A';
-  if (score >= 90) return 'A-';
-  if (score >= 87) return 'B+';
-  if (score >= 83) return 'B';
-  if (score >= 80) return 'B-';
-  if (score >= 77) return 'C+';
-  if (score >= 73) return 'C';
-  if (score >= 70) return 'C-';
-  if (score >= 67) return 'D+';
-  if (score >= 65) return 'D';
-  if (score >= 60) return 'F';
-  return 'F';
-}
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const CENTURY_STAR_PATH = "M0,-8 C0.8,-2.4 2.4,-0.8 8,0 C2.4,0.8 0.8,2.4 0,8 C-0.8,2.4 -2.4,0.8 -8,0 C-2.4,-0.8 -0.8,-2.4 0,-8 Z";
 const CENTURY_STARS = [
@@ -1497,8 +1467,8 @@ function renderOnThisDay() {
 function renderStats() {
   const seen = seenEntries();
   const total = seen.length;
-  const rated = seen.filter(e => e.rating != null);
-  const avg = rated.length ? rated.reduce((s,e)=>s+e.rating,0)/rated.length : null;
+  const rated = seen.filter(e => e.reaction != null);
+  const up = pctUp(rated.map(e => e.reaction));
   const venueCount = new Set(seen.map(e => e.venue).filter(Boolean)).size;
   const uniqueShows = new Set(seen.map(e => (e.title||"").trim().toLowerCase()).filter(Boolean)).size;
   const thisYear = new Date().getFullYear();
@@ -1507,7 +1477,7 @@ function renderStats() {
     <div class="sec-hd"><h2>At a glance</h2><div class="rule"></div></div>
     <section class="stats">
       <div class="stat"><div class="stat-label">Total</div><div class="stat-v">${total}</div><div class="stat-sub">performances</div></div>
-      <div class="stat"><div class="stat-label">Average rating</div><div class="stat-v">${avg != null ? avg.toFixed(2) : "—"}<span class="u">/5</span></div><div class="stat-sub">${avg != null ? `<span class="grade-pill" data-grade="${avgLetterGrade(avg)}" style="font-size:14px;padding:2px 8px">${avgLetterGrade(avg)}</span>` : ""}</div></div>
+      <div class="stat"><div class="stat-label">Thumbs up</div><div class="stat-v">${up != null ? up : "—"}<span class="u">%</span></div><div class="stat-sub">${rated.filter(e => e.reaction.up).length} of ${rated.length} shows</div></div>
       <div class="stat stat-year"><div class="stat-label">This year (${thisYear})</div><div class="stat-v">${tyCount}</div><div class="stat-sub">so far</div></div>
       <div class="stat"><div class="stat-label">Theaters visited</div><div class="stat-v">${venueCount}</div><div class="stat-sub">venues</div></div>
       <div class="stat"><div class="stat-label">Unique shows seen</div><div class="stat-v">${uniqueShows}</div><div class="stat-sub">distinct titles</div></div>
@@ -1564,7 +1534,7 @@ function renderRepertoire() {
       <div class="sort">
         <button data-sort="date-desc" class="${VIEW.sort==='date-desc'?'active':''}">Newest</button>
         <button data-sort="date-asc" class="${VIEW.sort==='date-asc'?'active':''}">Oldest</button>
-        <button data-sort="rating-desc" class="${VIEW.sort==='rating-desc'?'active':''}">Best</button>
+        <button data-sort="reaction-desc" class="${VIEW.sort==='reaction-desc'?'active':''}">Best</button>
         <button data-sort="title-asc" class="${VIEW.sort==='title-asc'?'active':''}">A-Z</button>
       </div>
     </div>
@@ -1613,17 +1583,12 @@ function filterAndSort() {
       const d = (a.date?.getTime()||Infinity) - (b.date?.getTime()||Infinity);
       return d !== 0 ? d : timeOrder(a) - timeOrder(b); // same day: matinee before evening
     }); break;
-    case "rating-desc": {
-      const GRADE_ORDER = ['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','F'];
-      list.sort((a, b) => {
-        const ga = a.grade ? GRADE_ORDER.indexOf(a.grade) : GRADE_ORDER.length;
-        const gb = b.grade ? GRADE_ORDER.indexOf(b.grade) : GRADE_ORDER.length;
-        if (ga !== gb) return ga - gb;
-        const da = a.date?.getTime() ?? Infinity, db = b.date?.getTime() ?? Infinity;
-        if (da !== db) return da - db;
-        return timeOrder(a) - timeOrder(b);
-      }); break;
-    }
+    case "reaction-desc": list.sort((a,b) => {
+      const r = REACTIONS.indexOf(b.reaction) - REACTIONS.indexOf(a.reaction); // no reaction sorts last
+      if (r !== 0) return r;
+      const d = (b.date?.getTime()||0) - (a.date?.getTime()||0);
+      return d !== 0 ? d : timeOrder(b) - timeOrder(a);
+    }); break;
     case "title-asc": { const sk = t => (t||"").replace(/^(the|an?)\s+/i,""); list.sort((a,b) => sk(a.title).localeCompare(sk(b.title))); break; }
   }
   return list;
@@ -1658,7 +1623,6 @@ function renderRepRows() {
   if (VIEW.mode === 'grid') {
     rep.className = 'rep-grid';
     rep.innerHTML = filtered.map(e => {
-      const grade = e.grade;
       const isFuture = e.date && e.date.getTime() > nowTs;
       return `<div class="rep-grid-card${e.isHebrew?' hebrew':''}${isFuture?' upcoming':''}" data-idx="${ENTRIES.indexOf(e)}">
         <div class="rep-grid-cover${e.coverSrc?'':' empty'}">
@@ -1668,7 +1632,7 @@ function renderRepRows() {
         <div class="rep-grid-info">
           <div class="rep-grid-title">${esc(e.title||'(untitled)')}</div>
           <div class="rep-grid-sub">${e.date ? fmtDateApprox(e.date) : '—'}</div>
-          <div class="rep-grid-rating">${stars(e.rating)}${grade?`<span class="grade-sep">•</span><span class="grade-pill" data-grade="${grade}">${grade}</span>`:''}</div>
+          <div class="rep-grid-reaction">${thumb(e.reaction)}</div>
         </div>
       </div>`;
     }).join('');
@@ -1695,7 +1659,6 @@ function renderRepRows() {
   }
   rep.className = 'rep';
   rep.innerHTML = shown.map(e => {
-    const grade = e.grade;
     const isFuture = e.date && e.date.getTime() > nowTs;
     return `
     <div class="rep-row${e.isHebrew ? ' hebrew' : ''}${isFuture ? ' upcoming' : ''}" data-idx="${ENTRIES.indexOf(e)}">
@@ -1706,7 +1669,7 @@ function renderRepRows() {
         <div class="rep-title-text">${esc(e.title || "(untitled)")}</div>
       </div>
       <div class="rep-venue">${esc(e.venue || "")}</div>
-      <div class="rep-rating">${stars(e.rating)}${grade ? `<span class="grade-sep">•</span><span class="grade-pill" data-grade="${grade}">${grade}</span>` : ""}</div>
+      <div class="rep-reaction">${thumb(e.reaction)}</div>
       <div class="rep-tags">${buildChips(e)}</div>
       <div class="rep-arrow">→</div>
     </div>`;
@@ -1890,8 +1853,8 @@ function attachListeners() {
   window.addEventListener("resize", () => {
     document.querySelectorAll('.sort, .view-toggle').forEach(s => positionSlider(s, true));
   });
-  document.getElementById("show-ratings-cb")?.addEventListener("change", e => {
-    document.getElementById("boards-wrap")?.classList.toggle("hide-ratings", !e.target.checked);
+  document.getElementById("show-reactions-cb")?.addEventListener("change", e => {
+    document.getElementById("boards-wrap")?.classList.toggle("hide-reactions", !e.target.checked);
   });
 
   // Boards collapse
@@ -1948,11 +1911,11 @@ function attachListeners() {
   document.querySelectorAll("[data-tip]").forEach(el => {
     if (isTouch) {
       el.addEventListener("touchend", () => {
-        const showRatings = !document.getElementById("boards-wrap")?.classList.contains("hide-ratings");
+        const showReactions = !document.getElementById("boards-wrap")?.classList.contains("hide-reactions");
         const yearLine = el.dataset.tipYear ? `<div style="margin-bottom:2px">${esc(el.dataset.tipYear)}</div>` : '';
-        const ratingLine = (el.dataset.tipAvg && showRatings) ? `<div style="display:flex;align-items:center;gap:4px;justify-content:center;margin-top:4px"><span style="font-size:11px">${el.dataset.tipAvg}★</span><span class="grade-pill" data-grade="${el.dataset.tipGrade}" style="font-size:10px;padding:1px 6px">${el.dataset.tipGrade}</span></div>` : '';
-        if (yearLine || ratingLine) {
-          histTt.innerHTML = `${yearLine}${esc(el.dataset.tip)}${ratingLine}`;
+        const reactionLine = (el.dataset.tipAvg && showReactions) ? `<div style="display:flex;align-items:center;gap:4px;justify-content:center;margin-top:4px"><span style="font-size:11px">${el.dataset.tipAvg}%</span>${thumbIcon(true)}</div>` : '';
+        if (yearLine || reactionLine) {
+          histTt.innerHTML = `${yearLine}${esc(el.dataset.tip)}${reactionLine}`;
         } else {
           histTt.textContent = el.dataset.tip;
         }
@@ -1984,13 +1947,13 @@ function renderBoards() {
   // SVG charts recolor live with the theme. Shadows the module-level AC, which
   // stays a real hex for the map's WebGL layers (they can't read CSS vars).
   const AC = 'var(--chart-accent)';
-  // ── Row 1: Venues / Shows / Rating distribution ──
-  const venueCounts = {}; seen.forEach(e => { if (e.venue) { if (!venueCounts[e.venue]) venueCounts[e.venue]={count:0,ratings:[]}; venueCounts[e.venue].count++; if (e.rating!=null) venueCounts[e.venue].ratings.push(e.rating); } });
+  // ── Row 1: Venues / Shows / Reaction distribution ──
+  const venueCounts = {}; seen.forEach(e => { if (e.venue) { if (!venueCounts[e.venue]) venueCounts[e.venue]={count:0,reactions:[]}; venueCounts[e.venue].count++; if (e.reaction!=null) venueCounts[e.venue].reactions.push(e.reaction); } });
   const venues = Object.entries(venueCounts).sort((a,b)=>b[1].count-a[1].count||a[0].localeCompare(b[0])).slice(0,7);
   const showCounts = {}; seen.forEach(e => { const t=(e.title||"").trim().toLowerCase(); if(t) showCounts[t]=(showCounts[t]||[]).concat(e); });
-  const shows = Object.entries(showCounts).filter(([,es])=>es.length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).slice(0,7).map(([,es])=>{ const rats=es.filter(e=>e.rating!=null); const avg=rats.length?rats.reduce((s,e)=>s+e.rating,0)/rats.length:null; return [es[0].title,es.length,avg]; });
-  const buckets=[0,0,0,0,0,0,0,0,0];
-  seen.forEach(e=>{ if(e.rating==null) return; const i=Math.min(8,Math.max(0,Math.round(e.rating*2)-2)); buckets[i]++; });
+  const shows = Object.entries(showCounts).filter(([,es])=>es.length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).slice(0,7).map(([,es])=>{ const rats=es.filter(e=>e.reaction!=null); const avg=pctUp(rats.map(e=>e.reaction)); return [es[0].title,es.length,avg]; });
+  const buckets=REACTIONS.map(()=>0);
+  seen.forEach(e=>{ if(e.reaction==null) return; buckets[REACTIONS.indexOf(e.reaction)]++; });
   const maxB=Math.max(1,...buckets);
 
   // ── Row 2: Seat analysis ──
@@ -2004,32 +1967,32 @@ function renderBoards() {
   seatedRow.forEach(e => {
     const r = (ROW_ALIASES[e.seatRow]||e.seatRow||'').toUpperCase();
     if (!r) return;
-    if (!rowMap[r]) rowMap[r]={count:0,ratings:[]};
+    if (!rowMap[r]) rowMap[r]={count:0,reactions:[]};
     rowMap[r].count++;
-    if (e.rating!=null) rowMap[r].ratings.push(e.rating);
+    if (e.reaction!=null) rowMap[r].reactions.push(e.reaction);
   });
   const topRows = Object.entries(rowMap).sort((a,b)=>b[1].count-a[1].count).slice(0,7)
-    .map(([r,d])=>({r, count:d.count, avg:d.ratings.length?d.ratings.reduce((s,v)=>s+v,0)/d.ratings.length:null}));
+    .map(([r,d])=>({r, count:d.count, avg:pctUp(d.reactions)}));
   const maxRow = Math.max(1,...topRows.map(x=>x.count));
 
   // Section: Broadway, Off-Broadway, National Tour
   const seatedSection = seen.filter(e=>e.seatRow && isBroadwayStyle(e));
-  const secs = {'House Left':{count:0,ratings:[]},'Center':{count:0,ratings:[]},'House Right':{count:0,ratings:[]}};
+  const secs = {'House Left':{count:0,reactions:[]},'Center':{count:0,reactions:[]},'House Right':{count:0,reactions:[]}};
   seatedSection.forEach(e => {
     if (e.seatNum==null) return;
     const sec = (e.seatNum>=101&&e.seatNum<=120)?'Center':(e.seatNum%2===1&&e.seatNum<=23)?'House Left':(e.seatNum%2===0&&e.seatNum<=24)?'House Right':null;
     if (!sec) return;
     secs[sec].count++;
-    if (e.rating!=null) secs[sec].ratings.push(e.rating);
+    if (e.reaction!=null) secs[sec].reactions.push(e.reaction);
   });
   const secTotal = Object.values(secs).reduce((s,d)=>s+d.count,0)||1;
 
   // Level: all shows
   const levels = {};
   seen.filter(e=>e.seatLevel).forEach(e=>{
-    if(!levels[e.seatLevel]) levels[e.seatLevel]={count:0,ratings:[]};
+    if(!levels[e.seatLevel]) levels[e.seatLevel]={count:0,reactions:[]};
     levels[e.seatLevel].count++;
-    if(e.rating!=null) levels[e.seatLevel].ratings.push(e.rating);
+    if(e.reaction!=null) levels[e.seatLevel].reactions.push(e.reaction);
   });
   const CB = CHART_BLUES;
   const PIE_COLORS = {'Orchestra':AC,'Mezzanine':CB[2]};
@@ -2044,39 +2007,39 @@ function renderBoards() {
     }).join('')}</svg>`;
   };
   const PIE_ORDER = ['Orchestra','Mezzanine'];
-  const pieSegs = Object.entries(levels).map(([l,d])=>({l,v:d.count,color:PIE_COLORS[l]||'var(--ink-3)',ratings:d.ratings})).sort((a,b)=>PIE_ORDER.indexOf(a.l)-PIE_ORDER.indexOf(b.l));
+  const pieSegs = Object.entries(levels).map(([l,d])=>({l,v:d.count,color:PIE_COLORS[l]||'var(--ink-3)',reactions:d.reactions})).sort((a,b)=>PIE_ORDER.indexOf(a.l)-PIE_ORDER.indexOf(b.l));
   const pieTotal = pieSegs.reduce((s,d)=>s+d.v,0)||1;
   pieSegs.forEach(d => { d.tip = `${d.l} • ${d.v} show${d.v===1?'':'s'} • ${Math.round((d.v/pieTotal)*100)}%`; });
 
   // ── Row 3: Time analysis ──
   const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  const dayData = DAYS.map((lbl,i)=>({lbl,mat:0,eve:0,ratings:[]}));
-  const matRatings=[], eveRatings=[];
+  const dayData = DAYS.map((lbl,i)=>({lbl,mat:0,eve:0,reactions:[]}));
+  const matReactions=[], eveReactions=[];
   seen.forEach(e=>{
     if(!e.date) return;
     const dow=e.date.getDay();
     const isMat=(e.tags||[]).some(t=>t.cat==='time'&&t.label==='Matinee');
-    if(isMat) { dayData[dow].mat++; if(e.rating!=null) matRatings.push(e.rating); }
-    else      { dayData[dow].eve++; if(e.rating!=null) eveRatings.push(e.rating); }
-    if(e.rating!=null) dayData[dow].ratings.push(e.rating);
+    if(isMat) { dayData[dow].mat++; if(e.reaction!=null) matReactions.push(e.reaction); }
+    else      { dayData[dow].eve++; if(e.reaction!=null) eveReactions.push(e.reaction); }
+    if(e.reaction!=null) dayData[dow].reactions.push(e.reaction);
   });
   const maxDay=Math.max(1,...dayData.map(d=>d.mat+d.eve));
   const matTotal=dayData.reduce((s,d)=>s+d.mat,0);
   const eveTotal=dayData.reduce((s,d)=>s+d.eve,0);
   const timeSegs=[
-    {l:'Evening',v:eveTotal,color:AC,ratings:eveRatings},
-    {l:'Matinee',v:matTotal,color:CB[2],ratings:matRatings},
+    {l:'Evening',v:eveTotal,color:AC,reactions:eveReactions},
+    {l:'Matinee',v:matTotal,color:CB[2],reactions:matReactions},
   ];
   const timeTotal=matTotal+eveTotal||1;
   timeSegs[0].tip = `Evening • ${eveTotal} show${eveTotal===1?'':'s'} • ${Math.round((eveTotal/timeTotal)*100)}%`;
   timeSegs[1].tip = `Matinee • ${matTotal} show${matTotal===1?'':'s'} • ${Math.round((matTotal/timeTotal)*100)}%`;
 
   const MONTHS_S=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const moData=MONTHS_S.map(lbl=>({lbl,count:0,ratings:[]}));
+  const moData=MONTHS_S.map(lbl=>({lbl,count:0,reactions:[]}));
   seen.forEach(e=>{
     if(!e.date) return;
     moData[e.date.getMonth()].count++;
-    if(e.rating!=null) moData[e.date.getMonth()].ratings.push(e.rating);
+    if(e.reaction!=null) moData[e.date.getMonth()].reactions.push(e.reaction);
   });
   const maxMo=Math.max(1,...moData.map(d=>d.count));
 
@@ -2084,23 +2047,23 @@ function renderBoards() {
   seen.forEach(e=>{
     if(!e.date) return;
     const y=e.date.getFullYear();
-    if(!yrMap[y]) yrMap[y]={count:0,ratings:[]};
+    if(!yrMap[y]) yrMap[y]={count:0,reactions:[]};
     yrMap[y].count++;
-    if(e.rating!=null) yrMap[y].ratings.push(e.rating);
+    if(e.reaction!=null) yrMap[y].reactions.push(e.reaction);
   });
-  const yrData=Object.entries(yrMap).sort((a,b)=>a[0]-b[0]).map(([y,d])=>({lbl:String(y).slice(2),full:y,count:d.count,ratings:d.ratings}));
+  const yrData=Object.entries(yrMap).sort((a,b)=>a[0]-b[0]).map(([y,d])=>({lbl:String(y).slice(2),full:y,count:d.count,reactions:d.reactions}));
   const maxYr=Math.max(1,...yrData.map(d=>d.count));
 
   // ── Row N: Genre / Venue type / Show status ──
   // Genre: Musical vs Play (exclude Concerts)
-  const musD={count:0,ratings:[]}, playD={count:0,ratings:[]};
+  const musD={count:0,reactions:[]}, playD={count:0,reactions:[]};
   seen.filter(e => !hasTag(e,'Concert')).forEach(e => {
-    if (hasTag(e,'Play')) { playD.count++; if(e.rating!=null) playD.ratings.push(e.rating); }
-    else                  { musD.count++; if(e.rating!=null) musD.ratings.push(e.rating); }
+    if (hasTag(e,'Play')) { playD.count++; if(e.reaction!=null) playD.reactions.push(e.reaction); }
+    else                  { musD.count++; if(e.reaction!=null) musD.reactions.push(e.reaction); }
   });
   const typeSegs = [];
-  if (musD.count)  typeSegs.push({l:'Musical', v:musD.count,  color:AC,                           ratings:musD.ratings});
-  if (playD.count) typeSegs.push({l:'Play',    v:playD.count, color:CB[2], ratings:playD.ratings});
+  if (musD.count)  typeSegs.push({l:'Musical', v:musD.count,  color:AC,                           reactions:musD.reactions});
+  if (playD.count) typeSegs.push({l:'Play',    v:playD.count, color:CB[2], reactions:playD.reactions});
   const typeTotal = typeSegs.reduce((s,d)=>s+d.v,0)||1;
   typeSegs.forEach(d => { d.tip = `${d.l} • ${d.v} show${d.v===1?'':'s'} • ${Math.round((d.v/typeTotal)*100)}%`; });
 
@@ -2112,12 +2075,12 @@ function renderBoards() {
     {key:'West End',      label:'West End'},
     {key:'Israel',        label:'Israel'},
   ];
-  const venueTypeData = VENUE_TYPE_DEFS.map(vt => ({...vt, count:0, ratings:[]}));
-  const otherVenueD = {label:'Other', count:0, ratings:[]};
+  const venueTypeData = VENUE_TYPE_DEFS.map(vt => ({...vt, count:0, reactions:[]}));
+  const otherVenueD = {label:'Other', count:0, reactions:[]};
   seen.forEach(e => {
     const match = venueTypeData.find(vt => hasTag(e, vt.key));
-    if (match) { match.count++; if(e.rating!=null) match.ratings.push(e.rating); }
-    else       { otherVenueD.count++; if(e.rating!=null) otherVenueD.ratings.push(e.rating); }
+    if (match) { match.count++; if(e.reaction!=null) match.reactions.push(e.reaction); }
+    else       { otherVenueD.count++; if(e.reaction!=null) otherVenueD.reactions.push(e.reaction); }
   });
   const LOCALE_BLUES = CHART_BLUES;
   const venueSegs = [...venueTypeData, otherVenueD].filter(d => d.count > 0).map(d => ({...d, v:d.count})).sort((a,b) => b.v - a.v);
@@ -2126,46 +2089,28 @@ function renderBoards() {
   venueSegs.forEach(d => { d.tip = `${d.label} • ${d.v} show${d.v===1?'':'s'} • ${Math.round((d.v/venuePieTotal)*100)}%`; });
 
   // Show status
-  const regularD={count:0,ratings:[]}, previewD={count:0,ratings:[]}, closingD={count:0,ratings:[]};
+  const regularD={count:0,reactions:[]}, previewD={count:0,reactions:[]}, closingD={count:0,reactions:[]};
   seen.forEach(e => {
-    if      (hasTag(e,'Preview') || hasTag(e,'First Preview')) { previewD.count++;  if(e.rating!=null) previewD.ratings.push(e.rating); }
-    else if (hasTag(e,'Closing'))                              { closingD.count++;  if(e.rating!=null) closingD.ratings.push(e.rating); }
-    else                                                       { regularD.count++;  if(e.rating!=null) regularD.ratings.push(e.rating); }
+    if      (hasTag(e,'Preview') || hasTag(e,'First Preview')) { previewD.count++;  if(e.reaction!=null) previewD.reactions.push(e.reaction); }
+    else if (hasTag(e,'Closing'))                              { closingD.count++;  if(e.reaction!=null) closingD.reactions.push(e.reaction); }
+    else                                                       { regularD.count++;  if(e.reaction!=null) regularD.reactions.push(e.reaction); }
   });
   const statusSegs = [];
-  if (regularD.count) statusSegs.push({l:'Regular', v:regularD.count, color:AC, ratings:regularD.ratings});
-  if (previewD.count) statusSegs.push({l:'Preview', v:previewD.count, color:CB[2], ratings:previewD.ratings});
-  if (closingD.count) statusSegs.push({l:'Closing', v:closingD.count, color:CB[4], ratings:closingD.ratings});
+  if (regularD.count) statusSegs.push({l:'Regular', v:regularD.count, color:AC, reactions:regularD.reactions});
+  if (previewD.count) statusSegs.push({l:'Preview', v:previewD.count, color:CB[2], reactions:previewD.reactions});
+  if (closingD.count) statusSegs.push({l:'Closing', v:closingD.count, color:CB[4], reactions:closingD.reactions});
   const statusTotal = statusSegs.reduce((s,d)=>s+d.v,0)||1;
   statusSegs.forEach(d => { d.tip = `${d.l} • ${d.v} show${d.v===1?'':'s'} • ${Math.round((d.v/statusTotal)*100)}%`; });
 
   // ── Helpers ──
-  const avgOf = arr => arr.filter(v=>v!=null).length?arr.filter(v=>v!=null).reduce((s,v)=>s+v,0)/arr.filter(v=>v!=null).length:null;
-  const chip = avg => {
-    if (avg==null) return '';
-    const grade = avgLetterGrade(avg);
-    return `<div style="display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1">
-      <span style="font-size:13px;color:var(--ink-2);font-weight:600;white-space:nowrap">${avg.toFixed(1)}★</span>
-      <span class="grade-pill" data-grade="${grade}" style="font-size:10px;padding:2px 6px">${grade}</span>
-    </div>`;
-  };
-  const inlineChip = (avg, white=false) => {
-    if (avg==null) return '';
-    const grade = avgLetterGrade(avg);
-    const c = white ? '#fff' : 'var(--ink-2)';
-    return `<span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;line-height:1">
-      <span style="font-size:13px;color:${c};font-weight:600">${avg.toFixed(1)}★</span>
-      <span class="grade-pill" data-grade="${grade}" style="font-size:10px;padding:2px 6px">${grade}</span>
-    </span>`;
-  };
-  const GRADE_COLORS = {'A+':'#1b5e20','A':'#2e7d32','A-':'#388e3c','B+':'#558b2f','B':'#689f38','B-':'#7cb342','C+':'#f9a825','C':'#f57f17','C-':'#ef6c00','D+':'#e64a19','D':'#d84315','D-':'#bf360c','F':'#b71c1c'};
-  const gradeColor = g => GRADE_COLORS[g] || AC;
+  const inlineChip = up => up == null ? '' : `<span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;line-height:1;font-size:13px;color:var(--ink-2);font-weight:600">${up}%${thumbIcon(true)}</span>`;
+  const chip = up => up == null ? '' : `<div style="display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1;font-size:13px;color:var(--ink-2);font-weight:600">${thumbIcon(true)}<span style="white-space:nowrap">${up}%</span></div>`;
 
   // vertical bar column
-  const vCol = (barH, total, {mat=0, plain=false, empty=false, label='', avg=null, tip='', tipAvg=null, tipGrade=null, tipYear=null, colTip=false}) => {
+  const vCol = (barH, total, {mat=0, plain=false, empty=false, label='', avg=null, tip='', tipAvg=null, tipYear=null, colTip=false}) => {
     const g = avg!=null ? `<div class="vbar-chip">${chip(avg)}</div>` : '';
     let tipAttrs = tip ? ` data-tip="${tip}"` : '';
-    if (tipAvg != null) tipAttrs += ` data-tip-avg="${tipAvg}" data-tip-grade="${tipGrade}"`;
+    if (tipAvg != null) tipAttrs += ` data-tip-avg="${tipAvg}"`;
     if (tipYear != null) tipAttrs += ` data-tip-year="${tipYear}"`;
     const barAttrs = colTip ? '' : tipAttrs;
     const barContent = empty
@@ -2183,15 +2128,15 @@ function renderBoards() {
   const CHART_H = 110;
   const YEAR_CHART_H = 200;
 
-  return `<div id="boards-outer" class="boards-collapsed"><div id="boards-wrap" class="hide-ratings">
-    <div class="sec-hd"><h2>Favorites &amp; figures</h2><div class="rule"></div><label class="sec-hd-toggle"><input type="checkbox" id="show-ratings-cb"> show ratings</label></div>
+  return `<div id="boards-outer" class="boards-collapsed"><div id="boards-wrap" class="hide-reactions">
+    <div class="sec-hd"><h2>Favorites &amp; figures</h2><div class="rule"></div><label class="sec-hd-toggle"><input type="checkbox" id="show-reactions-cb"> show reactions</label></div>
 
     <div class="boards">
-      <div class="board"><h3>Most-visited venues</h3>${venues.length?venues.map(([v,d],i)=>{ const avg=d.ratings.length?d.ratings.reduce((s,r)=>s+r,0)/d.ratings.length:null; const grade=avg!=null?avgLetterGrade(avg):null; return `<div class="board-item" data-tip="${d.count} visit${d.count===1?'':'s'}" style="cursor:default"><div class="board-rank">${String(i+1).padStart(2,"0")}</div><div class="board-name"${/[֐-׿]/.test(v)?` style="font-family:var(--ff-heb)"`:``}>${esc(v)}</div><div class="chart-rating" style="display:flex;align-items:center;gap:4px">${inlineChip(avg)}</div></div>`; }).join(""):`<div style="color:var(--ink-3)">—</div>`}</div>
-      <div class="board"><h3>Most-seen shows</h3>${shows.length?shows.map(([t,c,avg],i)=>{ const grade=avg!=null?avgLetterGrade(avg):null; return `<div class="board-item" data-tip="${c} performance${c===1?'':'s'}" style="cursor:default"><div class="board-rank">${String(i+1).padStart(2,"0")}</div><div class="board-name"${/[֐-׿]/.test(t)?` style="font-family:var(--ff-heb);direction:rtl"`:``}>${esc(t)}</div><div class="chart-rating" style="display:flex;align-items:center;gap:4px">${inlineChip(avg)}</div></div>`; }).join(""):`<div style="color:var(--ink-3)">—</div>`}</div>
-      <div class="board"><h3>Rating distribution</h3>
+      <div class="board"><h3>Most-visited venues</h3>${venues.length?venues.map(([v,d],i)=>{ const avg=pctUp(d.reactions); return `<div class="board-item" data-tip="${d.count} visit${d.count===1?'':'s'}" style="cursor:default"><div class="board-rank">${String(i+1).padStart(2,"0")}</div><div class="board-name"${/[֐-׿]/.test(v)?` style="font-family:var(--ff-heb)"`:``}>${esc(v)}</div><div class="chart-reaction" style="display:flex;align-items:center;gap:4px">${inlineChip(avg)}</div></div>`; }).join(""):`<div style="color:var(--ink-3)">—</div>`}</div>
+      <div class="board"><h3>Most-seen shows</h3>${shows.length?shows.map(([t,c,avg],i)=>{ return `<div class="board-item" data-tip="${c} performance${c===1?'':'s'}" style="cursor:default"><div class="board-rank">${String(i+1).padStart(2,"0")}</div><div class="board-name"${/[֐-׿]/.test(t)?` style="font-family:var(--ff-heb);direction:rtl"`:``}>${esc(t)}</div><div class="chart-reaction" style="display:flex;align-items:center;gap:4px">${inlineChip(avg)}</div></div>`; }).join(""):`<div style="color:var(--ink-3)">—</div>`}</div>
+      <div class="board"><h3>Reaction distribution</h3>
         <div class="hist">${buckets.map((b,i)=>`<div class="hist-bar"${b===0?' data-empty="true"':''} style="height:${(b/maxB)*100}%"${b>0?` data-tip="${b} show${b===1?'':'s'}"`:''} ></div>`).join("")}</div>
-        <div class="hist-labels">${[['1★',['F']],['1½',['D']],['2★',['D+','C-']],['2½',['C']],['3★',['C+','B-']],['3½',['B']],['4★',['B+','A-']],['4½',['A']],['5★',['A+']]].map(([lbl,grades])=>`<span>${lbl}<div class="pills">${grades.map(g=>`<span class="grade-pill" data-grade="${g}">${g}</span>`).join('')}</div></span>`).join('')}</div>
+        <div class="hist-labels">${REACTIONS.map(v=>`<div class="hist-verdict"><div style="font-size:16px;line-height:1">${verdictIcon(v)}</div>${v.label}</div>`).join('')}</div>
       </div>
     </div>
 
@@ -2202,7 +2147,7 @@ function renderBoards() {
           <div class="pie-legend">
             ${typeSegs.map(d=>`<div class="pie-legend-row">
               <div class="pie-legend-left"><div class="pie-swatch" style="background:${d.color}"></div><span>${esc(d.l)}</span></div>
-              <span class="chart-rating" style="display:flex;align-items:center;gap:6px;color:var(--ink-2)">${inlineChip(avgOf(d.ratings))}</span>
+              <span class="chart-reaction" style="display:flex;align-items:center;gap:6px;color:var(--ink-2)">${inlineChip(pctUp(d.reactions))}</span>
             </div>`).join('')}
           </div>
         </div>
@@ -2213,7 +2158,7 @@ function renderBoards() {
           <div class="pie-legend">
             ${venueSegs.map(d=>`<div class="pie-legend-row">
               <div class="pie-legend-left"><div class="pie-swatch" style="background:${d.color}"></div><span>${esc(d.label||d.l)}</span></div>
-              <span class="chart-rating" style="display:flex;align-items:center;gap:6px;color:var(--ink-2)">${inlineChip(avgOf(d.ratings))}</span>
+              <span class="chart-reaction" style="display:flex;align-items:center;gap:6px;color:var(--ink-2)">${inlineChip(pctUp(d.reactions))}</span>
             </div>`).join('')}
           </div>
         </div>
@@ -2224,7 +2169,7 @@ function renderBoards() {
           <div class="pie-legend">
             ${statusSegs.map(d=>`<div class="pie-legend-row">
               <div class="pie-legend-left"><div class="pie-swatch" style="background:${d.color}"></div><span>${esc(d.l)}</span></div>
-              <span class="chart-rating" style="display:flex;align-items:center;gap:6px;color:var(--ink-2)">${inlineChip(avgOf(d.ratings))}</span>
+              <span class="chart-reaction" style="display:flex;align-items:center;gap:6px;color:var(--ink-2)">${inlineChip(pctUp(d.reactions))}</span>
             </div>`).join('')}
           </div>
         </div>
@@ -2237,7 +2182,7 @@ function renderBoards() {
           <div class="pie-legend">
             ${pieSegs.map(d=>`<div class="pie-legend-row">
               <div class="pie-legend-left"><div class="pie-swatch" style="background:${d.color}"></div><span>${esc(d.l)}</span></div>
-              <span class="chart-rating" style="display:flex;align-items:center;gap:5px;color:var(--ink-2)">${inlineChip(avgOf(d.ratings))}</span>
+              <span class="chart-reaction" style="display:flex;align-items:center;gap:5px;color:var(--ink-2)">${inlineChip(pctUp(d.reactions))}</span>
             </div>`).join('')}
           </div>
         </div>
@@ -2276,13 +2221,11 @@ function renderBoards() {
           // HTML labels below SVG, proportionally aligned to sections
           const labels = sections.map((s,i) => {
             const d = secs[s.key];
-            const avg = avgOf(d.ratings);
-            const gradeStr = avg!=null ? avgLetterGrade(avg) : '';
+            const avg = pctUp(d.reactions);
             const gap = i < sections.length-1 ? `<div style="flex:${GAP_W}"></div>` : '';
             return `<div style="flex:${s.fw};text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:8px">
-              <span class="chart-rating" style="display:flex;flex-direction:column;align-items:center;gap:3px">
-                ${avg!=null?`<span style="font-size:13px;color:var(--ink-2);font-weight:600">${avg.toFixed(1)}★</span>`:''}
-                ${gradeStr?`<span class="grade-pill" data-grade="${gradeStr}" style="font-size:10px;padding:2px 6px">${gradeStr}</span>`:''}
+              <span class="chart-reaction" style="display:flex;flex-direction:column;align-items:center;gap:3px">
+                ${inlineChip(avg)}
               </span>
             </div>${gap}`;
           }).join('');
@@ -2310,7 +2253,7 @@ function renderBoards() {
           <div class="pie-legend">
             ${timeSegs.map(d=>`<div class="pie-legend-row">
               <div class="pie-legend-left"><div class="pie-swatch" style="background:${d.color}"></div><span>${esc(d.l)}</span></div>
-              <span class="chart-rating" style="display:flex;align-items:center;gap:6px;color:var(--ink-2)">${inlineChip(avgOf(d.ratings))}</span>
+              <span class="chart-reaction" style="display:flex;align-items:center;gap:6px;color:var(--ink-2)">${inlineChip(pctUp(d.reactions))}</span>
             </div>`).join('')}
           </div>
         </div>
@@ -2321,7 +2264,7 @@ function renderBoards() {
             ${dayData.map(d=>{
               const total=d.mat+d.eve;
               const barH=total>0?Math.round((total/maxDay)*CHART_H):0;
-              const avg=avgOf(d.ratings);
+              const avg=pctUp(d.reactions);
               const tip=total>0?`${total} show${total===1?'':'s'} · ${d.mat} mat · ${d.eve} eve`:'';
               return vCol(barH,total,{mat:d.mat,label:d.lbl,avg,tip});
             }).join('')}
@@ -2337,7 +2280,7 @@ function renderBoards() {
           <div class="vbar-chart">
             ${moData.map(d=>{
               const barH=d.count>0?Math.round((d.count/maxMo)*CHART_H):0;
-              const avg=avgOf(d.ratings);
+              const avg=pctUp(d.reactions);
               const tip=d.count>0?`${d.count} show${d.count===1?'':'s'}`:'';
               return vCol(barH,d.count,{plain:true,empty:d.count===0,label:d.lbl,avg,tip});
             }).join('')}
@@ -2350,10 +2293,9 @@ function renderBoards() {
         <div class="vbar-chart">
           ${yrData.map(d=>{
             const barH=Math.max(2, Math.round((d.count/maxYr)*YEAR_CHART_H));
-            const avg=avgOf(d.ratings);
-            const grade=avg!=null?avgLetterGrade(avg):null;
+            const avg=pctUp(d.reactions);
             const tip=`${d.count} show${d.count===1?'':'s'}`;
-            return vCol(barH,d.count,{plain:true,label:`<span class="yr-full">${d.full}</span><span class="yr-short">'${d.lbl}</span>`,avg,tip,tipAvg:avg!=null?avg.toFixed(1):null,tipGrade:grade,tipYear:d.full,colTip:true});
+            return vCol(barH,d.count,{plain:true,label:`<span class="yr-full">${d.full}</span><span class="yr-short">'${d.lbl}</span>`,avg,tip,tipAvg:avg,tipYear:d.full,colTip:true});
           }).join('')}
         </div>
       </div>
@@ -2434,7 +2376,7 @@ function openDetail(idx) {
     <h2 class="pb-title">${esc(e.title || "(untitled)")}</h2>
     ${(e.date || e.venue) ? `<div class="pb-seen">${e.date ? `<span class="pb-seen-date">${fmtDateDetail(e.date)}</span>` : ''}${e.date && e.venue ? `<span class="pb-seen-sep">·</span>` : ''}${e.venue ? `<span class="pb-seen-venue"${/[֐-׿]/.test(e.venue)?` style="font-family:var(--ff-heb)"`:``}>${esc(e.venue)}</span>` : ''}</div>` : ''}
 
-    <div class="pb-rating">${stars(e.rating)}${e.grade ? `<span class="grade-sep">•</span><span class="grade-pill" data-grade="${e.grade}">${e.grade}</span>` : ""}</div>
+    <div class="pb-reaction">${thumb(e.reaction)}</div>
     ${(() => { const c = buildChips(e); const s = e.seat?`<span class="chip chip-seat"${/[֐-׿]/.test(e.seat)?` style="font-family:var(--ff-heb);direction:rtl"`:``}>${esc(e.seat)}</span>`:""; return (c||s)?`<div class="pb-tags">${c}${s}</div>`:""; })()}
     <div class="pb-rule"></div>
     ${meta.length ? `<dl class="pb-meta"${e.isHebrew?` style="direction:rtl"`:``}>${meta.map(([k,v,sub])=>`<div><dt${/[֐-׿]/.test(String(k))?` style="font-family:var(--ff-heb);text-align:right"`:``}>${esc(k)}</dt><dd${/[֐-׿]/.test(String(v))?` style="font-family:var(--ff-heb);direction:rtl"`:``}>${esc(v)}${sub?`<span class="pb-venue-sub">${esc(sub)}</span>`:""}</dd></div>`).join("")}</dl>` : ""}
@@ -2689,7 +2631,7 @@ function redrawSeatMap(s) {
         <div class="sm-tt-title">${esc(p.title||'')}</div>
         <div class="sm-tt-sub">${p.date ? fmtDateApprox(p.date) : '—'} · ${esc(p.venue||'')}</div>
         <div class="sm-tt-sub">${esc(p.seat || (p.seatRow && p.seatNum != null ? `${p.seatRow}-${p.seatNum}` : ''))}</div>
-        <div class="sm-tt-rating">${stars(p.rating)}${p.grade?`<span class="grade-sep">•</span><span class="grade-pill" data-grade="${p.grade}">${p.grade}</span>`:''}</div>
+        <div class="sm-tt-reaction">${thumb(p.reaction)}</div>
       </div>
     </div>`;
   if (isTouch) {
