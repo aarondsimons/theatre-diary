@@ -153,7 +153,8 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
     margin: 60px 0 20px;
   }
   #main > .sec-hd:first-child,
-  #main > .otd-wrap + .sec-hd {
+  #main > .otd-wrap + .sec-hd,
+  #main > .wrapped-card + .sec-hd {
     margin-top: 20px;
   }
   .sec-hd h2 {
@@ -177,6 +178,18 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .hide-reactions .pie-legend-row { width: auto; }
 
   /* Stats */
+  /* Theatre Wrapped link (colors match the Wrapped page) */
+  .wrapped-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: #cf1530; color: #fff3dc; text-decoration: none;
+    border-radius: var(--radius); padding: 14px 18px;
+    margin-bottom: var(--gap);
+    font-size: 14px;
+  }
+  .wrapped-card strong { font-weight: 600; }
+  .wrapped-cta { font-size: 13px; font-weight: 600; color: #ffc72e; white-space: nowrap; }
+  .wrapped-card:hover .wrapped-cta { text-decoration: underline; }
+
   /* On this day */
   .otd-wrap {
     background: var(--panel); border: 1px solid var(--rule);
@@ -1417,6 +1430,10 @@ function render() {
   document.getElementById("hd-last").textContent = dated[0] ? `Latest entry: ${fmtDate(dated[0].date)}` : "no dates";
   if (!total) { main.innerHTML = `<div class="errstate">Diary is empty.</div>`; return; }
   const parts = [];
+  parts.push(`<a class="wrapped-card" href="2026%20Theatre%20Wrapped.html" target="_blank" rel="noopener">
+    <strong>Your 2026 Theatre Wrapped is here!</strong>
+    <span class="wrapped-cta">Tap to view</span>
+  </a>`);
   parts.push(renderOnThisDay());
   parts.push(renderStats());
   parts.push(renderRepertoire());
