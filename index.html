@@ -337,7 +337,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .rep { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
   .rep-row {
     display: grid;
-    grid-template-columns: 48px 96px 1fr 180px 120px 160px 20px;
+    grid-template-columns: 48px 96px 1fr 180px 160px 120px 20px;
     align-items: center;
     gap: 16px;
     padding: var(--row-pad) 20px;
@@ -398,8 +398,8 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .verdict.down { color: var(--thumb-down); }
   .verdict-label { font-size: 12px; font-weight: 600; letter-spacing: 0; }
   .rep-grid-reaction .verdict-label { font-size: 11px; }
-  .pb-reaction .verdict-label { font-size: 16px; }
-  .rep-tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+  .pb-reaction .verdict-label { font-size: 14px; }
+  .rep-tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .rep-arrow { color: var(--ink-4); font-size: 14px; text-align: right; transition: transform 0.15s, color 0.15s; }
   .rep-row:hover .rep-arrow { color: var(--accent); transform: translateX(2px); }
 
@@ -556,8 +556,8 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .vbar-lbl { font-size: 11px; color: var(--ink-3); line-height: 1; }
   .yr-short { display: none; }
   .vbar-baseline { border-top: 1px solid var(--rule); margin-top: 2px; }
-  .vbar-legend { display: flex; gap: 10px; margin-top: 8px; font-size: 10px; color: var(--ink-2); justify-content: center; }
-  .vbar-legend span { display: flex; align-items: center; gap: 3px; }
+  .vbar-legend { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 8px; font-size: 10px; color: var(--ink-2); justify-content: center; }
+  .vbar-legend span { white-space: nowrap; display: flex; align-items: center; gap: 3px; }
   .vbar-legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
   .board {
     background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius);
@@ -581,12 +581,10 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .hist { display: flex; align-items: flex-end; gap: 3px; flex: 1; min-height: 100px; margin: 4px 0 10px; }
   .hist-bar {
     flex: 1; min-height: 2px;
-    background: var(--chart-accent);
-    border-radius: 3px 3px 0 0;
-    position: relative;
+    display: flex; flex-direction: column;
+    border-radius: 3px 3px 0 0; overflow: hidden;
     cursor: default;
   }
-  .hist-bar[data-empty="true"] { background: var(--panel-2); opacity: 1; }
   #hist-tt {
     position: fixed; z-index: 50; pointer-events: none; display: none;
     background: var(--ink); color: #fff; font-size: 11px; font-weight: 500;
@@ -667,8 +665,8 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .pb-by { font-family: var(--ff-serif); font-style: italic; color: var(--accent); text-align: center; margin: 0 0 16px; font-size: 16px; }
   .pb-seen { text-align: center; margin: 0 0 6px; color: var(--ink-2); font-size: 13px; display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; }
   .pb-seen-sep { color: var(--ink-3); }
-  .pb-reaction { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 24px; color: var(--accent); letter-spacing: 0.08em; margin: 0 0 10px; }
-  .pb-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 20px; }
+  .pb-reaction { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 16px; color: var(--accent); letter-spacing: 0.08em; padding: 4px 0; }
+  .pb-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 14px 0 12px; }
   .pb-rule { height: 1px; background: var(--rule); margin: 20px 0; }
   .pb-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin: 20px 0; }
   .pb-meta dt { font-size: 11px; color: var(--ink-3); margin-bottom: 3px; font-weight: 500; }
@@ -1039,7 +1037,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   /* Narrow mobile: minimal rep-row (≤620px) */
   @media (max-width: 620px) {
     .rep-row {
-      grid-template-columns: 44px 48px 1fr auto;
+      grid-template-columns: 44px 48px 1fr 64px;
       column-gap: 18px;
       row-gap: 4px;
       align-items: center;
@@ -1047,10 +1045,10 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
     .rep-venue, .rep-tags, .rep-arrow { display: none; }
     .rep-reaction {
       flex-direction: column;
-      align-items: flex-end;
+      align-items: center;
       gap: 2px;
     }
-    .rep-reaction .verdict { flex-direction: column; align-items: flex-end; gap: 2px; }
+    .rep-reaction .verdict { flex-direction: column; gap: 2px; }
     .rep-reaction .verdict-label { font-size: 11px; }
     .rep-title { font-size: 14px; }
     .date-full { display: none; }
@@ -1669,8 +1667,8 @@ function renderRepRows() {
         <div class="rep-title-text">${esc(e.title || "(untitled)")}</div>
       </div>
       <div class="rep-venue">${esc(e.venue || "")}</div>
-      <div class="rep-reaction">${thumb(e.reaction)}</div>
       <div class="rep-tags">${buildChips(e)}</div>
+      <div class="rep-reaction">${thumb(e.reaction)}</div>
       <div class="rep-arrow">→</div>
     </div>`;
   }).join("");
@@ -1954,7 +1952,13 @@ function renderBoards() {
   const shows = Object.entries(showCounts).filter(([,es])=>es.length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).slice(0,7).map(([,es])=>{ const rats=es.filter(e=>e.reaction!=null); const avg=pctUp(rats.map(e=>e.reaction)); return [es[0].title,es.length,avg]; });
   const buckets=REACTIONS.map(()=>0);
   seen.forEach(e=>{ if(e.reaction==null) return; buckets[REACTIONS.indexOf(e.reaction)]++; });
-  const maxB=Math.max(1,...buckets);
+  // Two stacked bars, strong reaction on top: [hated, didn't like], [loved, liked]
+  const reactionBars=[false,true].map(up=>{
+    const segs=REACTIONS.map((r,i)=>({...r,count:buckets[i]})).filter(r=>r.up===up).sort((a,b)=>b.double-a.double);
+    return {up,segs,total:segs.reduce((n,r)=>n+r.count,0)};
+  });
+  const reactionTotal=buckets.reduce((n,b)=>n+b,0)||1;
+  const maxB=Math.max(1,...reactionBars.map(b=>b.total));
 
   // ── Row 2: Seat analysis ──
   const hasTag = (e, label) => (e.tags||[]).some(t=>t.label===label);
@@ -2135,8 +2139,8 @@ function renderBoards() {
       <div class="board"><h3>Most-visited venues</h3>${venues.length?venues.map(([v,d],i)=>{ const avg=pctUp(d.reactions); return `<div class="board-item" data-tip="${d.count} visit${d.count===1?'':'s'}" style="cursor:default"><div class="board-rank">${String(i+1).padStart(2,"0")}</div><div class="board-name"${/[֐-׿]/.test(v)?` style="font-family:var(--ff-heb)"`:``}>${esc(v)}</div><div class="chart-reaction" style="display:flex;align-items:center;gap:4px">${inlineChip(avg)}</div></div>`; }).join(""):`<div style="color:var(--ink-3)">—</div>`}</div>
       <div class="board"><h3>Most-seen shows</h3>${shows.length?shows.map(([t,c,avg],i)=>{ return `<div class="board-item" data-tip="${c} performance${c===1?'':'s'}" style="cursor:default"><div class="board-rank">${String(i+1).padStart(2,"0")}</div><div class="board-name"${/[֐-׿]/.test(t)?` style="font-family:var(--ff-heb);direction:rtl"`:``}>${esc(t)}</div><div class="chart-reaction" style="display:flex;align-items:center;gap:4px">${inlineChip(avg)}</div></div>`; }).join(""):`<div style="color:var(--ink-3)">—</div>`}</div>
       <div class="board"><h3>Reaction distribution</h3>
-        <div class="hist">${buckets.map((b,i)=>`<div class="hist-bar"${b===0?' data-empty="true"':''} style="height:${(b/maxB)*100}%"${b>0?` data-tip="${b} show${b===1?'':'s'}"`:''} ></div>`).join("")}</div>
-        <div class="hist-labels">${REACTIONS.map(v=>`<div class="hist-verdict"><div style="font-size:16px;line-height:1">${verdictIcon(v)}</div>${v.label}</div>`).join('')}</div>
+        <div class="hist">${reactionBars.map(b=>`<div class="hist-bar" style="height:${(b.total/maxB)*100}%">${b.segs.filter(r=>r.count>0).map(r=>`<div class="${r.double?'vbar-seg-eve':'vbar-seg-mat'}" style="flex:${r.count}" data-tip="${r.label} • ${r.count} show${r.count===1?'':'s'} • ${Math.round(r.count/reactionTotal*100)}%"></div>`).join('')}</div>`).join('')}</div>
+        <div class="hist-labels">${reactionBars.map(b=>`<div class="hist-verdict"><div style="font-size:16px;line-height:1">${thumbIcon(b.up)}</div><div class="vbar-legend" style="margin-top:4px">${b.segs.map(r=>`<span><div class="vbar-legend-dot ${r.double?'vbar-seg-eve':'vbar-seg-mat'}"></div>${r.label}</span>`).join('')}</div></div>`).join('')}</div>
       </div>
     </div>
 
@@ -2376,8 +2380,8 @@ function openDetail(idx) {
     <h2 class="pb-title">${esc(e.title || "(untitled)")}</h2>
     ${(e.date || e.venue) ? `<div class="pb-seen">${e.date ? `<span class="pb-seen-date">${fmtDateDetail(e.date)}</span>` : ''}${e.date && e.venue ? `<span class="pb-seen-sep">·</span>` : ''}${e.venue ? `<span class="pb-seen-venue"${/[֐-׿]/.test(e.venue)?` style="font-family:var(--ff-heb)"`:``}>${esc(e.venue)}</span>` : ''}</div>` : ''}
 
-    <div class="pb-reaction">${thumb(e.reaction)}</div>
     ${(() => { const c = buildChips(e); const s = e.seat?`<span class="chip chip-seat"${/[֐-׿]/.test(e.seat)?` style="font-family:var(--ff-heb);direction:rtl"`:``}>${esc(e.seat)}</span>`:""; return (c||s)?`<div class="pb-tags">${c}${s}</div>`:""; })()}
+    ${e.reaction ? `<div class="pb-reaction">${thumb(e.reaction)}</div>` : ""}
     <div class="pb-rule"></div>
     ${meta.length ? `<dl class="pb-meta"${e.isHebrew?` style="direction:rtl"`:``}>${meta.map(([k,v,sub])=>`<div><dt${/[֐-׿]/.test(String(k))?` style="font-family:var(--ff-heb);text-align:right"`:``}>${esc(k)}</dt><dd${/[֐-׿]/.test(String(v))?` style="font-family:var(--ff-heb);direction:rtl"`:``}>${esc(v)}${sub?`<span class="pb-venue-sub">${esc(sub)}</span>`:""}</dd></div>`).join("")}</dl>` : ""}
     ${e.notes || e.cast || e.review ? `<div class="pb-rule"></div>${e.cast ? `<div class="pb-notes" style="font-size:14px;color:var(--ink-2);">${esc(e.cast)}</div>` : ""}${e.review ? `<div class="pb-review"${/[֐-׿]/.test(String(e.review))?` style="font-family:var(--ff-heb-serif);direction:rtl;font-style:normal"`:``}>${esc(e.review)}</div>` : ""}${e.review && e.notes ? `<div class="pb-rule"></div>` : ""}${e.notes ? `<div class="pb-notes"${/[֐-׿]/.test(String(e.notes))?` style="font-family:var(--ff-heb-serif);direction:rtl;text-align:right"`:``}>${esc(e.notes)}</div>` : ""}` : ""}`;
