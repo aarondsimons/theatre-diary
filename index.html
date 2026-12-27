@@ -407,11 +407,11 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .thumb-double { display: inline-flex; flex-shrink: 0; }
   .thumb-double .thumb:first-child { opacity: 0.5; }
   .thumb-double .thumb + .thumb { margin-left: -0.6em; }
-  .verdict { display: inline-flex; align-items: center; gap: 0.4em; direction: ltr; color: var(--thumb-up); white-space: nowrap; }
-  .verdict.down { color: var(--thumb-down); }
-  .verdict-label { font-size: 12px; font-weight: 600; letter-spacing: 0; }
-  .rep-grid-reaction .verdict-label { font-size: 11px; }
-  .pb-reaction .verdict-label { font-size: 14px; }
+  .reaction { display: inline-flex; align-items: center; gap: 0.4em; direction: ltr; color: var(--thumb-up); white-space: nowrap; }
+  .reaction.down { color: var(--thumb-down); }
+  .reaction-label { font-size: 12px; font-weight: 600; letter-spacing: 0; }
+  .rep-grid-reaction .reaction-label { font-size: 11px; }
+  .pb-reaction .reaction-label { font-size: 14px; }
   .rep-tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .rep-arrow { color: var(--ink-4); font-size: 14px; text-align: right; transition: transform 0.15s, color 0.15s; }
   .rep-row:hover .rep-arrow { color: var(--accent); transform: translateX(2px); }
@@ -605,7 +605,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
     font-family: var(--ff-sans); text-align: center;
   }
   .hist-labels { display: flex; gap: 3px; font-size: 10px; color: var(--ink-3); }
-  .hist-verdict { flex: 1; text-align: center; font-size: 11px; }
+  .hist-reaction { flex: 1; text-align: center; font-size: 11px; }
 
   /* Modal */
   .scrim {
@@ -775,7 +775,7 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
     border-radius: var(--radius); padding: 10px 14px;
     box-shadow: var(--shadow-md);
     font-size: 13px; pointer-events: none;
-    width: 260px;
+    width: 280px;
     display: none;
   }
   .sm-tooltip.open { display: block; }
@@ -787,6 +787,10 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
   .sm-tt-sub { color: var(--ink-3); font-size: 11px; margin-top: 3px; }
   .sm-tt-reaction { color: var(--accent); font-size: 11px; margin-top: 3px; display: flex; align-items: center; gap: 4px; }
   .sm-tt-sep { border-top: 1px solid var(--rule); margin: 8px 0; }
+  @media (hover: none) and (pointer: coarse) {
+    .sm-tt-reaction { font-size: 9.5px; }
+    .sm-tt-reaction .reaction-label { font-size: 11px; }
+  }
 
 
   /* Intermediate: tags hidden, venue shown (843–1100px) */
@@ -1061,8 +1065,8 @@ CSV_REQUEST.catch(() => {}); // real error handling lives in load()
       align-items: center;
       gap: 2px;
     }
-    .rep-reaction .verdict { flex-direction: column; gap: 2px; }
-    .rep-reaction .verdict-label { font-size: 11px; line-height: 1.15; text-align: center; white-space: normal; }
+    .rep-reaction .reaction { flex-direction: column; gap: 2px; }
+    .rep-reaction .reaction-label { font-size: 11px; line-height: 1.15; text-align: center; white-space: normal; }
     .rep-title { font-size: 14px; }
     .date-full { display: none; }
     .date-mini { display: inline; }
@@ -1394,10 +1398,10 @@ const REACTIONS = [
   { label: 'Liked it',       up: true,  double: false },
   { label: 'Loved it',       up: true,  double: true },
 ];
-const verdictIcon = v => v.double ? `<span class="thumb-double">${thumbIcon(v.up)}${thumbIcon(v.up)}</span>` : thumbIcon(v.up);
+const reactionIcon = r => r.double ? `<span class="thumb-double">${thumbIcon(r.up)}${thumbIcon(r.up)}</span>` : thumbIcon(r.up);
 const thumb = r => {
   if (r == null) return '';
-  return `<span class="verdict ${r.up ? 'up' : 'down'}">${verdictIcon(r)}<span class="verdict-label">${r.label}</span></span>`;
+  return `<span class="reaction ${r.up ? 'up' : 'down'}">${reactionIcon(r)}<span class="reaction-label">${r.label}</span></span>`;
 };
 // Percentage of reactions that are thumbs up (null if there are none)
 const pctUp = reactions => reactions.length ? Math.round(reactions.filter(r => r.up).length / reactions.length * 100) : null;
@@ -1970,7 +1974,7 @@ function renderBoards() {
   const buckets=REACTIONS.map(()=>0);
   seen.forEach(e=>{ if(e.reaction==null) return; buckets[REACTIONS.indexOf(e.reaction)]++; });
   // Two stacked bars, strong reaction on top: [hated, didn't like], [loved, liked]
-  const reactionBars=[false,true].map(up=>{
+  const reactionBars=[true,false].map(up=>{
     const segs=REACTIONS.map((r,i)=>({...r,count:buckets[i]})).filter(r=>r.up===up).sort((a,b)=>b.double-a.double);
     return {up,segs,total:segs.reduce((n,r)=>n+r.count,0)};
   });
@@ -2157,7 +2161,7 @@ function renderBoards() {
       <div class="board"><h3>Most-seen shows</h3>${shows.length?shows.map(([t,c,avg],i)=>{ return `<div class="board-item" data-tip="${c} performance${c===1?'':'s'}" style="cursor:default"><div class="board-rank">${String(i+1).padStart(2,"0")}</div><div class="board-name"${/[֐-׿]/.test(t)?` style="font-family:var(--ff-heb);direction:rtl"`:``}>${esc(t)}</div><div class="chart-reaction" style="display:flex;align-items:center;gap:4px">${inlineChip(avg)}</div></div>`; }).join(""):`<div style="color:var(--ink-3)">—</div>`}</div>
       <div class="board"><h3>Reaction distribution</h3>
         <div class="hist">${reactionBars.map(b=>`<div class="hist-bar" style="height:${(b.total/maxB)*100}%">${b.segs.filter(r=>r.count>0).map(r=>`<div class="${r.double?'vbar-seg-eve':'vbar-seg-mat'}" style="flex:${r.count}" data-tip="${r.label} • ${r.count} show${r.count===1?'':'s'} • ${Math.round(r.count/reactionTotal*100)}%"></div>`).join('')}</div>`).join('')}</div>
-        <div class="hist-labels">${reactionBars.map(b=>`<div class="hist-verdict"><div style="font-size:16px;line-height:1">${thumbIcon(b.up)}</div><div class="vbar-legend" style="margin-top:4px">${b.segs.map(r=>`<span><div class="vbar-legend-dot ${r.double?'vbar-seg-eve':'vbar-seg-mat'}"></div>${r.label}</span>`).join('')}</div></div>`).join('')}</div>
+        <div class="hist-labels">${reactionBars.map(b=>`<div class="hist-reaction"><div style="font-size:16px;line-height:1">${thumbIcon(b.up)}</div><div class="vbar-legend" style="margin-top:4px">${[...b.segs].reverse().map(r=>`<span><div class="vbar-legend-dot ${r.double?'vbar-seg-eve':'vbar-seg-mat'}"></div>${r.label}</span>`).join('')}</div></div>`).join('')}</div>
       </div>
     </div>
 
@@ -2691,7 +2695,7 @@ function redrawSeatMap(s) {
       const perfs = cellMap[key];
       dot.addEventListener("mousemove", ev => {
         tt.innerHTML = perfs.map(perfCard).join('<div class="sm-tt-sep"></div>');
-        tt.style.left = Math.min(window.innerWidth - 280, ev.clientX + 12) + "px";
+        tt.style.left = Math.min(window.innerWidth - 300, ev.clientX + 12) + "px";
         tt.style.top = (ev.clientY + 12) + "px";
         tt.classList.add("open");
       });
