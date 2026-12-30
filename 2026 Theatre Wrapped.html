@@ -43,6 +43,9 @@ b.n{display:block;line-height:.78}
 #prev{left:0;width:32%}#next{right:0;width:68%}
 #pause{position:absolute;z-index:9;right:1cqw;top:4.5cqw;width:44px;height:44px;border:0;background:none;color:var(--h);cursor:pointer}
 #pause svg{width:18px;height:18px;fill:currentColor;display:block;margin:auto}
+#mute{position:absolute;z-index:9;right:calc(1cqw + 40px);top:4.5cqw;width:44px;height:44px;border:0;background:none;color:var(--h);cursor:pointer}
+#mute svg{width:20px;height:20px;fill:currentColor;display:block;margin:auto}
+#credit{position:relative;z-index:6;margin-top:4cqw;font-size:3cqw;font-weight:700;color:inherit;opacity:.6}
 button:focus-visible{outline:3px solid var(--h);outline-offset:-5px}
 @media(min-aspect-ratio:10/16){#stage{border-radius:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -279,13 +282,14 @@ button:focus-visible{outline:3px solid var(--h);outline-offset:-5px}
 <div class="duo"><div class="r" style="--i:10"><b class="n" style="font-size:19cqw;color:var(--blue)">32</b><p style="margin-top:3cqw;font-weight:800"><nobr>Off-Broadway</nobr>, all time</p></div><div class="r" style="--i:11"><b class="n" style="font-size:19cqw;color:var(--blue)">30</b><p style="margin-top:3cqw;font-weight:800">new memories this year</p></div></div></div>
 <p class="d x r" style="--i:13;font-size:8cqw;margin-bottom:4cqw">Here's to even more theatre in 2027!</p>
 <button id="again" class="r" style="--i:15">Watch again</button>
+<a id="credit" class="r" style="--i:16" href="https://music.apple.com/" target="_blank" rel="noopener">Song previews from Apple Music</a>
 <span class="cur l"></span><span class="cur rt"></span>
 <svg class="val" viewBox="0 0 104 27" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H104V17Q95 27 86.700 17Q78 27 69.300 17Q61 27 52 17Q43 27 34.700 17Q26 27 17.300 17Q9 27 0 17Z" fill="#a80f26"/><path d="M0 17Q9 27 17.300 17Q26 27 34.700 17Q43 27 52 17Q61 27 69.300 17Q78 27 86.700 17Q95 27 104 17" fill="none" stroke="#fff3dc" stroke-width="1.600"/></svg>
 </section>
 
 <div id="bars" aria-hidden="true"></div>
 <button class="zone" id="prev" aria-label="Previous card"></button><button class="zone" id="next" aria-label="Next card"></button>
-<button id="pause" aria-label="Pause"></button>
+<button id="mute" aria-label="Mute"></button><button id="pause" aria-label="Pause"></button>
 </main>
 <script>{
 const $=q=>document.querySelector(q),rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -301,6 +305,47 @@ const S=[...document.querySelectorAll('.s')],stage=$('#stage'),bars=$('#bars'),s
 bars.innerHTML=rep(S.length,()=>'<i></i>');
 const B=[...bars.children];
 let at=0,el=0,last=0,paused=false,held=false,timer;
+// Song for each slide (index = slide number - 1): Apple Music 30-second previews.
+// Add #t=<seconds> to a link to start partway into the preview.
+// Browsers only allow sound after a tap, so the first tap on the cover starts the music.
+const SONGS={
+  0:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/31/4c/14/314c147b-9f1f-463b-028b-eedcaebdbed5/mzaf_14464377699586167589.plus.aac.p.m4a#t=15', // On Broadway (Live Single Version) — George Benson, from 0:15
+  1:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/94/4b/4f944b40-1afa-6306-e7f4-7c9cad4716c2/mzaf_1821161202151985669.plus.aac.p.m4a#t=6', // Opening: I Hope I Get It — A Chorus Line (2006 Broadway cast), from 0:06
+  2:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f5/6f/34/f56f3467-6652-3060-13bc-128f49faa76b/mzaf_2724968790604977682.plus.aac.p.m4a#t=7', // Another Op’nin’, Another Show — Kiss Me, Kate (2019 Broadway cast), from 0:07
+  3:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/1d/95/551d958a-a561-291b-83b2-a14b5731eb04/mzaf_5249138262834578582.plus.aac.p.m4a', // The Music of the Night — The Phantom of the Opera (Andrew Lloyd Webber 2026 Mix)
+  4:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/65/37/176537d3-7bed-b6f4-b5fe-4f755c5f892a/mzaf_8138878268593072516.plus.aac.p.m4a', // New York — Two Strangers (Carry a Cake Across New York)
+  5:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/be/49/8b/be498bf4-2b41-52a7-3171-deda07b1f99b/mzaf_4181951887911543357.plus.aac.p.m4a#t=13', // Broadway Baby — Dorothy Loudon, from 0:13
+  6:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/fb/13/96fb13a7-b4db-5af4-78e6-d54cc9d29dde/mzaf_13000357380967448260.plus.aac.p.m4a#t=1', // Sit Down, You’re Rockin’ the Boat — Guys and Dolls (1992 Broadway cast), from 0:01
+  7:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/ca/8a/edca8a28-7f00-957a-7a7e-15be9390df65/mzaf_16562976549156316241.plus.aac.p.m4a#t=10', // Sit Down, John — 1776 (Original Broadway cast), from 0:10
+  8:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/60/77/8d/60778de9-c31a-b835-138e-7600232733ed/mzaf_10571895952860022106.plus.aac.p.m4a#t=16', // Bosom Buddies — Mame, from 0:16
+  9:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/c7/ce/bdc7cecb-345a-7d89-51cc-f4b16e31b5c5/mzaf_6864075111369725281.plus.aac.p.m4a#t=16', // Friendship — Anything Goes (2011 Broadway cast), from 0:16
+  10:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/5f/42/c45f42b0-3a23-1a25-91ef-b4e5996c29ad/mzaf_11163105756731831279.plus.aac.p.m4a#t=1', // I Think I’m Gonna Like It Here — Annie, from 0:01
+  11:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/b0/fe/8eb0fe08-7102-93fe-a22d-427e17c99e53/mzaf_3852132328678733544.plus.aac.p.m4a', // Comedy Tonight — A Funny Thing Happened on the Way to the Forum
+  12:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/2d/87/072d87bf-d809-2d72-3354-94bb29fd7854/mzaf_18387033546785620472.plus.aac.p.m4a#t=15', // Don’t Rain on My Parade — Funny Girl (2022 Broadway cast), from 0:15
+  13:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/06/79/90067945-6e50-1644-7224-7a53750195c5/mzaf_1019851392773574153.plus.aac.p.m4a#t=1', // Schmigadoon! — Schmigadoon!, from 0:01
+  14:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/49/67/f4/4967f46d-b9be-5ba1-adf4-4be4eb26c457/mzaf_12263147369701949456.plus.aac.p.m4a#t=15', // Something Bad — Wicked (Original Broadway cast), from 0:15
+  15:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/68/33/c368333a-52a2-0350-6e6a-03fff7f6738e/mzaf_7570027868231857066.plus.aac.p.m4a#t=1', // Seasons of Love — Rent, from 0:01
+  16:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/3c/39/983c39df-7fda-5505-715d-943533695f84/mzaf_12983519452217672631.plus.aac.p.m4a#t=20' // There’s No Business Like Show Business — The Ethel Merman Disco Album, from 0:20
+};
+const au=new Audio(),pre=new Audio();pre.preload='auto';
+au.crossOrigin=pre.crossOrigin='anonymous';
+let begun=false,muted=false,ctx,gain;
+// Fade out over a preview's last few seconds. Uses Web Audio, since iPhones ignore audio.volume.
+const FADE=4;
+function audioOn(){
+  if(!ctx&&window.AudioContext)try{ctx=new AudioContext();gain=ctx.createGain();ctx.createMediaElementSource(au).connect(gain).connect(ctx.destination)}catch(e){ctx=gain=null}
+  ctx&&ctx.resume();
+}
+function music(restart){
+  const u=SONGS[at];
+  if(!begun||muted||!u||paused||held||document.hidden){au.pause();if(restart&&u&&au.src!=u){au.src=u}return}
+  if(au.src!=u)au.src=u;else if(restart||au.ended)au.currentTime=+(u.split('#t=')[1]||0);
+  ctx&&ctx.resume();au.play().catch(()=>{});
+  const n=SONGS[at+1];if(n&&pre.src!=n)pre.src=n;
+}
+addEventListener('visibilitychange',()=>music());
+// On a slide that doesn't advance by itself (the last one), show Play once its song ends; tapping it plays the song again
+au.addEventListener('ended',()=>{if(!+S[at].dataset.t)setPause(true)});
 const wide=matchMedia('(min-aspect-ratio:10/16)');
 const tint=()=>{const c=S[at].style.getPropertyValue('--c');document.body.style.background=wide.matches?`color-mix(in srgb,${c} 45%,#14020a)`:c};
 wide.addEventListener('change',tint);
@@ -309,21 +354,30 @@ function show(i){
   S.forEach((s,k)=>{s.classList.toggle('on',k==at);s.setAttribute('aria-hidden',k!=at)});
   B.forEach((b,k)=>b.style.setProperty('--f',k<at||(k==at&&!+S[at].dataset.t)?1:0));
   stage.style.setProperty('--h',S[at].dataset.h);tint();
+  music(true);
 }
 function setPause(p){paused=p;draw();}
 function draw(){
   stage.classList.toggle('paused',paused||held);
   $('#pause').setAttribute('aria-label',paused?'Play':'Pause');
   $('#pause').innerHTML=paused?'<svg viewBox="0 0 18 18"><path d="M3 1L17 9L3 17Z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M3 1H7V17H3ZM11 1H15V17H11Z"/></svg>';
+  $('#mute').setAttribute('aria-label',muted?'Unmute':'Mute');
+  $('#mute').innerHTML='<svg viewBox="0 0 20 20"><path d="M2 7H6L11 3V17L6 13H2Z"/>'+(muted?'<path d="M13.5 7.5L18.5 12.5M18.5 7.5L13.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>':'<path d="M13.5 6.5Q16 10 13.5 13.5M15.8 4.5Q19.8 10 15.8 15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>')+'</svg>';
+  music();
 }
 function tick(t){
   const dt=Math.min(t-last,100);last=t;
   const d=+S[at].dataset.t*1000;
   if(d&&!paused&&!held&&!still){el+=dt;B[at].style.setProperty('--f',Math.min(1,el/d));if(el>=d)show(at+1)}
+  const v=au.duration?Math.max(0,Math.min(1,(au.duration-au.currentTime)/FADE)):1;
+  if(gain)gain.gain.value=v;else au.volume=v;
   requestAnimationFrame(tick);
 }
 let skip=false;
-const go=n=>{if(skip){skip=false;return}if(paused)setPause(false);show(at+n)};
+const go=n=>{if(skip){skip=false;return}
+  // First tap on the cover: start the music and let the cover play out instead of skipping it
+  if(!begun){begun=true;audioOn();if(at==0){S[0].dataset.t=8;show(0);return}}
+  if(paused)setPause(false);show(at+n)};
 for(const [id,n] of [['#prev',-1],['#next',1]]){
   const z=$(id);
   z.addEventListener('pointerdown',()=>{skip=false;clearTimeout(timer);timer=setTimeout(()=>{held=skip=true;draw()},260)});
@@ -332,6 +386,7 @@ for(const [id,n] of [['#prev',-1],['#next',1]]){
 }
 for(const e of ['pointerup','pointercancel'])addEventListener(e,()=>{clearTimeout(timer);if(held){held=false;draw()}});
 $('#pause').addEventListener('click',()=>setPause(!paused));
+$('#mute').addEventListener('click',()=>{muted=!muted;if(!muted){begun=true;audioOn()}draw()});
 $('#again').addEventListener('click',()=>show(0));
 addEventListener('keydown',e=>{
   if(e.key=='ArrowRight'){skip=false;go(1)}else if(e.key=='ArrowLeft'){skip=false;go(-1)}
